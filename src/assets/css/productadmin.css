@@ -293,8 +293,8 @@
 }
 
 .product-admin-btn-primary:hover {
-    background: linear-gradient(135deg, #a8963a 0%, #c4b04a 100%);
-    border-color: #a8963a;
+    background: linear-gradient(135deg, var(--color-hover) 0%, #c4b04a 100%);
+    border-color: var(--color-hover);
     box-shadow: 0 8px 25px rgba(190, 170, 67, 0.4);
 }
 

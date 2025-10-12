@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import '../assets/css/homepage.css';
 import { API_BASE } from '../components/Api_base';
 import api from '../components/axios-conf';
+import { HomePageSkeleton } from '../components/LoadingSkeleton';
 
 export default function HomePage() {
     const navigate = useNavigate();
@@ -13,8 +14,9 @@ export default function HomePage() {
     const [shopInfo, setShopInfo] = useState([]);
     const [categories, setCategories] = useState([]);
     const [products, setProducts] = useState({});
-    const [pageSize, setPageSize] = useState(5);
+    const [pageSize] = useState(5);
     const [currentPage, setCurrentPage] = useState({});
+    const [loading, setLoading] = useState(true);
     useEffect(() => {
         // document.title = 'Trang chủ | Web Cake 🍰';
         document.title = 'Trang chủ | Web Teddy 🐻';
@@ -26,9 +28,9 @@ export default function HomePage() {
         const fetchData = async () => {
             try {
                 const [bannersRes, shopRes, categoriesRes] = await Promise.all([
-                    api.get(`${API_BASE}/api/banners`),
-                    api.get(`${API_BASE}/api/shopInfo`),
-                    api.get(`${API_BASE}/api/categories`),
+                    api.get('/api/banners'),
+                    api.get('/api/shopInfo'),
+                    api.get('/api/categories'),
                 ]);
 
                 // Xử lý banners
@@ -46,6 +48,8 @@ export default function HomePage() {
                 setCategories(categoriesRes.data || []);
             } catch (err) {
                 console.error('Lỗi fetch data:', err);
+            } finally {
+                setLoading(false);
             }
         };
         fetchData();
@@ -58,7 +62,7 @@ export default function HomePage() {
 
             try {
                 const productPromises = categories.map(async (category) => {
-                    const res = await api.get(`${API_BASE}/api/products?category_id=${category.id}`);
+                    const res = await api.get(`/api/products?category_id=${category.id}`);
                     return { categoryId: category.id, products: res.data || [] };
                 });
 
@@ -110,6 +114,10 @@ export default function HomePage() {
             currency: 'VND',
         }).format(price);
     };
+
+    if (loading) {
+        return <HomePageSkeleton />;
+    }
 
     return (
         <div className="home">
@@ -169,7 +177,7 @@ export default function HomePage() {
             <div className="products-section">
                 {categories.map((category) => {
                     const allProducts = products[category.id] || [];
-                    if (allProducts.length === 0) return;
+                    if (allProducts.length === 0) return null;
                     const page = currentPage[category.id] || 1;
                     const startIndex = (page - 1) * pageSize;
                     const endIndex = startIndex + pageSize;
@@ -178,12 +186,12 @@ export default function HomePage() {
                     return (
                         <div key={category.id} className="category-section">
                             <div className="category-header">
-                                <a
+                                <button
                                     className="category-title"
                                     onClick={() => navigate(`/products?category=${category.id}`)}
                                 >
                                     {category.name}
-                                </a>
+                                </button>
                                 <div className="pagination-buttons">
                                     <button
                                         disabled={page === 1}
@@ -229,7 +237,7 @@ export default function HomePage() {
                                         </div>
                                         <div className="product-info">
                                             <h3 className="product-name">{product.name}</h3>
-                                            <p className="product-code">{product.code}</p>
+                                            <p className="product-code">{product.code || '_'}</p>
                                             <p className="product-price">
                                                 {formatPrice(product.price) || 'Giá liên hệ'}
                                             </p>

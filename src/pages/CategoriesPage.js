@@ -11,14 +11,12 @@ export default function CategoriesPage() {
     const [list, setList] = useState([]);
     const [editing, setEditing] = useState(null); // {id, name, slug, description}
     const [editFile, setEditFile] = useState(null);
-    const [token, setToken] = useState(null);
 
     const fetchList = async () => {
         const tokenx = localStorage.getItem('token');
         if (!tokenx) {
             return;
         }
-        setToken(tokenx);
         try {
             const res = await fetch(`${API_BASE}/api/categories`, {
                 headers: { Authorization: `Bearer ${tokenx}` },

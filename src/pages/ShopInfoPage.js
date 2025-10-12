@@ -24,7 +24,7 @@ function ShopInfoPage() {
 
     const fetchShopInfo = async () => {
         try {
-            const response = await api.get(`${API_BASE}/api/shopInfo`);
+            const response = await api.get('/api/shopInfo');
             if (response.data) {
                 setExistingShopInfo(response.data);
                 setIsEditing(true);

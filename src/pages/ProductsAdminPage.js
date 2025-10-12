@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import '../assets/css/productadmin.css';
 import { API_BASE } from '../components/Api_base';
 
@@ -86,18 +86,21 @@ export default function ProductsAdminPage() {
         }
     };
 
-    const fetchProducts = async (category_id = '') => {
-        try {
-            const qs = category_id ? `?category_id=${category_id}` : '';
-            const res = await fetch(`${API_BASE}/api/products${qs}`, {
-                headers: { Authorization: `Bearer ${token}` },
-            });
-            const data = await res.json();
-            setProducts(Array.isArray(data) ? data : []);
-        } catch (e) {
-            console.error(e);
-        }
-    };
+    const fetchProducts = useCallback(
+        async (category_id = '') => {
+            try {
+                const qs = category_id ? `?category_id=${category_id}` : '';
+                const res = await fetch(`${API_BASE}/api/products${qs}`, {
+                    headers: { Authorization: `Bearer ${token}` },
+                });
+                const data = await res.json();
+                setProducts(Array.isArray(data) ? data : []);
+            } catch (e) {
+                console.error(e);
+            }
+        },
+        [token],
+    );
 
     const fetchAttributes = async () => {
         try {
@@ -114,7 +117,7 @@ export default function ProductsAdminPage() {
         fetchCats();
         fetchProducts();
         fetchAttributes();
-    }, []);
+    }, [fetchProducts]);
 
     const validateForm = () => {
         const newErrors = {};

@@ -313,7 +313,7 @@
 }
 
 .detail-product-order-btn:hover {
-    background: #a8963a;
+    background: var(--color-hover);
     transform: translateY(-3px);
     box-shadow: 0 8px 25px rgba(233, 30, 99, 0.4);
 }

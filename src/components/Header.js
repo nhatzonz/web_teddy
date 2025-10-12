@@ -261,60 +261,75 @@ export default function Header() {
                 <div className="mobile-menu-content">
                     <div className="mobile-menu-section">
                         <h3>Trang chủ</h3>
-                        <a className="mobile-menu-link" onClick={() => handleMobileNavigation('/trang-chu')}>
+                        <button className="mobile-menu-link" onClick={() => handleMobileNavigation('/trang-chu')}>
                             <i className="fa-solid fa-home" style={{ marginRight: '10px' }}></i>
                             Trang chủ
-                        </a>
+                        </button>
                     </div>
 
                     <div className="mobile-menu-section">
                         <h3>Danh mục sản phẩm</h3>
-                        <a className="mobile-menu-link" onClick={() => handleMobileNavigation('/products')}>
+                        <button className="mobile-menu-link" onClick={() => handleMobileNavigation('/products')}>
                             <i className="fa-solid fa-th-large" style={{ marginRight: '10px' }}></i>
                             Tất cả sản phẩm
-                        </a>
+                        </button>
                         {categories.map((category) => (
-                            <a
+                            <button
                                 key={category.id}
                                 className="mobile-menu-link"
                                 onClick={() => handleMobileNavigation(`/products?category=${category.id}`)}
                             >
                                 <i className="fa-solid fa-cake-candles" style={{ marginRight: '10px' }}></i>
                                 {category.name}
-                            </a>
+                            </button>
                         ))}
                     </div>
 
                     {token && (
                         <div className="mobile-menu-section">
                             <h3>Quản trị</h3>
-                            <a className="mobile-menu-link" onClick={() => handleMobileNavigation('/admin/upload')}>
+                            <button
+                                className="mobile-menu-link"
+                                onClick={() => handleMobileNavigation('/admin/upload')}
+                            >
                                 <i className="fa-solid fa-upload" style={{ marginRight: '10px' }}></i>
                                 Tải Banner
-                            </a>
-                            <a className="mobile-menu-link" onClick={() => handleMobileNavigation('/admin/shop-info')}>
+                            </button>
+                            <button
+                                className="mobile-menu-link"
+                                onClick={() => handleMobileNavigation('/admin/shop-info')}
+                            >
                                 <i className="fa-solid fa-store" style={{ marginRight: '10px' }}></i>
                                 Thông tin cửa hàng
-                            </a>
-                            <a className="mobile-menu-link" onClick={() => handleMobileNavigation('/admin/categories')}>
+                            </button>
+                            <button
+                                className="mobile-menu-link"
+                                onClick={() => handleMobileNavigation('/admin/categories')}
+                            >
                                 <i className="fa-solid fa-list" style={{ marginRight: '10px' }}></i>
                                 Danh mục
-                            </a>
-                            <a className="mobile-menu-link" onClick={() => handleMobileNavigation('/admin/products')}>
+                            </button>
+                            <button
+                                className="mobile-menu-link"
+                                onClick={() => handleMobileNavigation('/admin/products')}
+                            >
                                 <i className="fa-solid fa-box" style={{ marginRight: '10px' }}></i>
                                 Sản phẩm Admin
-                            </a>
-                            <a className="mobile-menu-link" onClick={() => handleMobileNavigation('/admin/orders')}>
+                            </button>
+                            <button
+                                className="mobile-menu-link"
+                                onClick={() => handleMobileNavigation('/admin/orders')}
+                            >
                                 <i className="fa-solid fa-receipt" style={{ marginRight: '10px' }}></i>
                                 Đơn hàng
-                            </a>
-                            <a
+                            </button>
+                            <button
                                 className="mobile-menu-link"
                                 onClick={() => handleMobileNavigation('/admin/request-calls')}
                             >
                                 <i className="fa-solid fa-phone" style={{ marginRight: '10px' }}></i>
                                 Yêu cầu gọi lại
-                            </a>
+                            </button>
                         </div>
                     )}
                 </div>

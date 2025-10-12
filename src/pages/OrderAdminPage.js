@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import '../assets/css/order-admin.css';
 import { API_BASE } from '../components/Api_base';
 import api from '../components/axios-conf';
@@ -10,18 +10,15 @@ export default function OrderAdminPage() {
     const [editingOrder, setEditingOrder] = useState(null);
     const [showEditForm, setShowEditForm] = useState(false);
     const token = localStorage.getItem('token');
-    useEffect(() => {
-        fetchOrders();
-    }, []);
 
-    const fetchOrders = async () => {
+    const fetchOrders = useCallback(async () => {
         try {
             setLoading(true);
             const [response, products] = await Promise.all([
-                api.get(`${API_BASE}/api/orders`, {
+                api.get('/api/orders', {
                     headers: { Authorization: `Bearer ${token}` },
                 }),
-                api.get(`${API_BASE}/api/products`, {
+                api.get('/api/products', {
                     headers: { Authorization: `Bearer ${token}` },
                 }),
             ]);
@@ -33,13 +30,18 @@ export default function OrderAdminPage() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [token]);
+
+    useEffect(() => {
+        fetchOrders();
+    }, [fetchOrders]);
+
     const handleDeleteOrder = async (id) => {
         // Nếu người dùng ấn Cancel thì dừng luôn
         if (!window.confirm('Bạn có chắc chắn muốn xóa đơn hàng này?')) return;
 
         try {
-            await api.delete(`${API_BASE}/api/orders/${id}`, {
+            await api.delete(`/api/orders/${id}`, {
                 headers: { Authorization: `Bearer ${token}` },
             });
             alert('Xóa đơn hàng thành công');
@@ -57,7 +59,7 @@ export default function OrderAdminPage() {
 
     const handleUpdateOrder = async (updatedData) => {
         try {
-            await api.put(`${API_BASE}/api/orders/${editingOrder.id}`, updatedData, {
+            await api.put(`/api/orders/${editingOrder.id}`, updatedData, {
                 headers: { Authorization: `Bearer ${token}` },
             });
             alert('Cập nhật đơn hàng thành công');

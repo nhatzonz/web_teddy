@@ -159,6 +159,18 @@
     font-weight: bold;
     margin: 0;
     font-family: 'Quicksand', sans-serif;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+.category-title:hover {
+    color: #fff;
+    background-color: var(--color-website);
+    border-radius: 20px;
+    transform: translateX(5px);
 }
 
 .pagination-buttons {
@@ -281,7 +293,7 @@
     transition: all 0.3s ease;
 }
 .order-btn:hover {
-    background: #a8963a;
+    background: var(--color-hover);
     transform: translateY(-3px);
     box-shadow: 0 8px 25px rgba(190, 170, 67, 0.4);
 }
@@ -567,7 +579,7 @@
 }
 
 .product-pagination-btn:hover:not(:disabled) {
-    background: #a8963a;
+    background: var(--color-hover);
     transform: translateY(-2px);
     box-shadow: 0 4px 15px rgba(190, 170, 67, 0.3);
 }
@@ -711,7 +723,7 @@
 }
 
 .product-search-btn:hover {
-    background: #a8963a;
+    background: var(--color-hover);
     transform: translateY(-50%) scale(1.1);
 }
 
@@ -976,5 +988,5 @@
     cursor: pointer;
 }
 .home-view-all-products:hover {
-    background: #a8963a;
+    background: var(--color-hover);
 }

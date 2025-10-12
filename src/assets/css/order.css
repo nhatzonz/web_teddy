@@ -153,8 +153,8 @@
 }
 
 .order-btn:hover {
-    background: #a8963a;
-    border-color: #a8963a;
+    background: var(--color-hover);
+    border-color: var(--color-hover);
 }
 
 .order-btn.secondary {

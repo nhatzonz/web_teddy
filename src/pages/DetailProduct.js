@@ -3,10 +3,12 @@ import { useNavigate, useParams } from 'react-router-dom';
 import '../assets/css/detailproduct.css';
 import { API_BASE } from '../components/Api_base';
 import api from '../components/axios-conf';
+import { useToast } from '../components/Toast';
 
 export default function DetailProduct() {
     const { id } = useParams();
     const navigate = useNavigate();
+    const { showSuccess, showError } = useToast();
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -28,9 +30,9 @@ export default function DetailProduct() {
             try {
                 setLoading(true);
                 const [res, res2, res3] = await Promise.all([
-                    api.get(`${API_BASE}/api/products/${id}`),
-                    api.get(`${API_BASE}/api/shopInfo`),
-                    api.get(`${API_BASE}/api/product-sections/product/${id}`),
+                    api.get(`/api/products/${id}`),
+                    api.get('/api/shopInfo'),
+                    api.get(`/api/product-sections/product/${id}`),
                 ]);
                 setProduct(res.data);
                 setShopInfo(res2.data);
@@ -59,7 +61,7 @@ export default function DetailProduct() {
         const fetchRelated = async () => {
             try {
                 if (!product?.category?.id) return;
-                const res = await api.get(`${API_BASE}/api/products?category_id=${product.category.id}`);
+                const res = await api.get(`/api/products?category_id=${product.category.id}`);
                 const list = Array.isArray(res.data) ? res.data : [];
                 setRelated(list.filter((p) => p.id !== product.id).slice(0, 10));
             } catch (e) {
@@ -89,13 +91,12 @@ export default function DetailProduct() {
     };
 
     const handleOrder = () => {
-        const groups = groupedAttributes;
         const requiredAttrIds = Object.values(product.product_attribute_values || [])
             .map((v) => v.product_attribute?.id)
             .filter((v, i, a) => a.indexOf(v) === i);
         const missing = requiredAttrIds.filter((id) => !selectedByAttrId[id]);
         if (missing.length > 0) {
-            alert('Vui lòng chọn đầy đủ các thuộc tính!');
+            showError('Lỗi', 'Vui lòng chọn đầy đủ các thuộc tính!');
             return;
         }
 
@@ -122,7 +123,7 @@ export default function DetailProduct() {
 
     const handleRequestCall = async () => {
         if (!phoneRequestCall) {
-            alert('Vui lòng nhập số điện thoại');
+            showError('Lỗi', 'Vui lòng nhập số điện thoại');
             return;
         }
         const payload = {
@@ -131,23 +132,17 @@ export default function DetailProduct() {
         };
 
         try {
-            await api.post(`${API_BASE}/api/request-calls/`, payload);
-            alert('Gửi yêu cầu thành công');
+            await api.post('/api/request-calls/', payload);
+            showSuccess('Thành công', 'Gửi yêu cầu thành công');
             setPhoneRequestCall('');
         } catch (err) {
             console.error(err);
-            alert('Gửi yêu cầu thất bại');
+            showError('Lỗi', 'Gửi yêu cầu thất bại');
         }
     };
 
     const toggleSectionsExpansion = () => {
         setIsSectionsExpanded(!isSectionsExpanded);
-    };
-
-    const hasLongContent = () => {
-        return productSections.some((section) =>
-            section.items.some((item) => !item.is_image && item.content.length > 200),
-        );
     };
 
     if (loading) {
@@ -174,7 +169,6 @@ export default function DetailProduct() {
         acc[key].push(attr);
         return acc;
     }, {});
-    const groupOrder = Object.keys(groupedAttributes);
     const formatPhone = (phone) => {
         const phoneNumber = phone.toString();
         const firstPart = phoneNumber.slice(0, 4);
@@ -337,7 +331,6 @@ export default function DetailProduct() {
                                     padding: '5px',
                                     fontSize: '0.8rem',
                                     color: '#333',
-                                    border: 'none',
                                     outline: 'none',
                                     border: '1px solid #ccc',
                                     borderRadius: '5px 0 0 5px',

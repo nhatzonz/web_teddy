@@ -82,8 +82,8 @@ export default function ProductPage() {
         try {
             setLoading(true);
             const [categoriesRes, productsRes] = await Promise.all([
-                api.get(`${API_BASE}/api/categories`),
-                api.get(`${API_BASE}/api/products`),
+                api.get('/api/categories'),
+                api.get('/api/products'),
             ]);
 
             setCategories(categoriesRes.data || []);

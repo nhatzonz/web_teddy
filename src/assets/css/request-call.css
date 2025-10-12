@@ -36,7 +36,7 @@
 }
 
 .request-call-refresh-btn:hover {
-    background: #a8963a;
+    background: var(--color-hover);
     transform: translateY(-1px);
 }
 
@@ -285,7 +285,7 @@
 }
 
 .btn-primary:hover {
-    background: #a8963a;
+    background: var(--color-hover);
 }
 
 .btn-secondary {

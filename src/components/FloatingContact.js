@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import '../assets/css/floatingcontact.css';
-import { API_BASE } from '../components/Api_base';
 import api from '../components/axios-conf';
 
 const FloatingContact = () => {
@@ -8,7 +7,7 @@ const FloatingContact = () => {
     const [shopInfo, setShopInfo] = useState([]);
     useEffect(() => {
         const fetchShopInfo = async () => {
-            const res = await api.get(`${API_BASE}/api/shopInfo`);
+            const res = await api.get('/api/shopInfo');
             setShopInfo(res.data);
         };
         fetchShopInfo();

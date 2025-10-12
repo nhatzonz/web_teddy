@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import '../assets/css/request-call.css';
-import { API_BASE } from '../components/Api_base';
 import api from '../components/axios-conf';
 
 export default function RequestCallPage() {
@@ -10,14 +9,10 @@ export default function RequestCallPage() {
     const [showEditForm, setShowEditForm] = useState(false);
     const token = localStorage.getItem('token');
 
-    useEffect(() => {
-        fetchRequestCalls();
-    }, []);
-
-    const fetchRequestCalls = async () => {
+    const fetchRequestCalls = useCallback(async () => {
         try {
             setLoading(true);
-            const response = await api.get(`${API_BASE}/api/request-calls`, {
+            const response = await api.get('/api/request-calls', {
                 headers: { Authorization: `Bearer ${token}` },
             });
             setRequestCalls(response.data);
@@ -27,12 +22,16 @@ export default function RequestCallPage() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [token]);
+
+    useEffect(() => {
+        fetchRequestCalls();
+    }, [fetchRequestCalls]);
 
     const handleDeleteRequestCall = async (id) => {
         if (window.confirm('Bạn có chắc chắn muốn xóa yêu cầu gọi lại này?')) {
             try {
-                await api.delete(`${API_BASE}/api/request-calls/${id}`, {
+                await api.delete(`/api/request-calls/${id}`, {
                     headers: { Authorization: `Bearer ${token}` },
                 });
                 alert('Xóa yêu cầu gọi lại thành công');
@@ -51,7 +50,7 @@ export default function RequestCallPage() {
 
     const handleUpdateRequestCall = async (updatedData) => {
         try {
-            await api.put(`${API_BASE}/api/request-calls/${editingRequestCall.id}`, updatedData, {
+            await api.put(`/api/request-calls/${editingRequestCall.id}`, updatedData, {
                 headers: { Authorization: `Bearer ${token}` },
             });
             alert('Cập nhật yêu cầu gọi lại thành công');
