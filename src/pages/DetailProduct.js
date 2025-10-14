@@ -444,7 +444,19 @@ export default function DetailProduct() {
                     <h3 className="related-title">Sản phẩm cùng danh mục</h3>
                     <div className="products-grid">
                         {related.map((p) => (
-                            <div key={p.id} className="product-card" onClick={() => navigate(`/product/${p.id}`)}>
+                            <div
+                                key={p.id}
+                                className="product-card"
+                                onClick={() => navigate(`/product/${p.id}`)}
+                                role="button"
+                                tabIndex={0}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault();
+                                        navigate(`/product/${p.id}`);
+                                    }
+                                }}
+                            >
                                 <div className="product-image-container">
                                     <img
                                         src={`${API_BASE}${p.images?.[0]?.image_url || '/placeholder.jpg'}`}

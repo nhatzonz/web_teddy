@@ -225,6 +225,14 @@ export default function HomePage() {
                                         key={product.id}
                                         className="product-card"
                                         onClick={() => handleProductClick(product.id)}
+                                        role="button"
+                                        tabIndex={0}
+                                        onKeyDown={(e) => {
+                                            if (e.key === 'Enter' || e.key === ' ') {
+                                                e.preventDefault();
+                                                handleProductClick(product.id);
+                                            }
+                                        }}
                                     >
                                         <div className="product-image-container">
                                             <img
@@ -241,7 +249,7 @@ export default function HomePage() {
                                             <p className="product-price">
                                                 {formatPrice(product.price) || 'Giá liên hệ'}
                                             </p>
-                                            <button className="order-btn">Mua ngay</button>
+                                            <div className="order-btn">Mua ngay</div>
                                         </div>
                                     </div>
                                 ))}

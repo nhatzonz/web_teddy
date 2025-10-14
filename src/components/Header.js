@@ -222,12 +222,21 @@ export default function Header() {
                     <button className="mobile-menu-toggle" onClick={toggleMobileMenu}>
                         <i className="fa-solid fa-bars"></i>
                     </button>
-
-                    <img
-                        src={shopInfo?.logo_image ? `${API_BASE}${shopInfo.logo_image}` : '/default-logo.png'}
-                        alt="logo"
-                        className="mobile-logo"
-                    />
+                    <a
+                        href="/trang-chu"
+                        style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            textDecoration: 'none',
+                        }}
+                    >
+                        <img
+                            src={shopInfo?.logo_image ? `${API_BASE}${shopInfo.logo_image}` : '/default-logo.png'}
+                            alt="logo"
+                            className="mobile-logo"
+                        />
+                    </a>
                 </div>
                 <div className="mobile-search-container">
                     <input
@@ -246,7 +255,7 @@ export default function Header() {
 
             {/* Mobile Menu */}
             {showMobileMenu && <div className="mobile-menu-overlay show" onClick={closeMobileMenu}></div>}
-            <div className={`mobile-menu ${showMobileMenu ? 'show open' : ''}`}>
+            <div className={`mobile-menu ${showMobileMenu ? 'show open' : ''}`} style={{ zIndex: '2000' }}>
                 <div className="mobile-menu-header">
                     <img
                         src={shopInfo?.logo_image ? `${API_BASE}${shopInfo.logo_image}` : '/default-logo.png'}
